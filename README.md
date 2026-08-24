@@ -1,46 +1,86 @@
 # TryHackMe — Exploring Wazuh
 
-Hands-on documentation for the TryHackMe **Exploring Wazuh** room.
+Hands-on cybersecurity documentation for the **TryHackMe — Exploring Wazuh** room.
 
 **Room:** https://tryhackme.com/room/exploringwazuh
 
-> This repository documents the work evidenced by the supplied screenshots. The screenshots are retained in full under `evidence/` and are referenced individually below.
+> **Completion status: 100%**
+>
+> This repository contains the lab notes, security analysis, answers, and screenshot evidence collected while completing the room. Every major observation is linked to its corresponding screenshot under `evidence/`.
 
 ---
 
 ## 1. Lab Overview
 
-The **Exploring Wazuh** room introduces Wazuh as an open-source security platform and provides practical exposure to endpoint monitoring, agent management, vulnerability visibility, configuration assessment, IT hygiene, security alerts, compliance, and the Wazuh dashboard.
+**Exploring Wazuh** introduces Wazuh as a security monitoring platform and provides practical exposure to:
 
-Wazuh follows a manager/agent architecture: monitored endpoints run Wazuh agents, while the central Wazuh components collect and process security data. The official Wazuh documentation describes the platform as providing unified XDR and SIEM capabilities across endpoints and cloud workloads.
+- Wazuh agents and endpoint inventory
+- Security Configuration Assessment (SCA)
+- IT Hygiene and software inventory
+- Vulnerability Detection
+- Security log collection
+- Wazuh Discover and dashboards
+- Custom log collection
+- Decoders and rules
+- Alert notifications
+- Active Response
+- YARA integration
+- Cloud/security integrations
+- Compliance mappings
+- Osquery
+- Agentless monitoring
 
-## 2. Lab Progress
-
-At the time of the supplied capture, the TryHackMe room displayed:
-
-**Room progress: 42%**
-
-![TryHackMe room progress — 42%](evidence/08-tryhackme-room-progress-42-percent.png)
+The lab was completed in an authorized TryHackMe environment.
 
 ---
 
-# 3. Evidence and Observations
+# 2. Evidence-Based Lab Walkthrough
 
-## Evidence 01 — Linux CIS Security Configuration Assessment
+This section follows the order of the practical work and keeps the evidence next to the observation it proves.
+
+---
+
+## 2.1 Lab Environment and Initial Progress
+
+### Evidence 07 — TryHackMe Lab Environment
+
+**File:** `evidence/07-tryhackme-lab-machine-setup.png`
+
+![TryHackMe lab environment](evidence/07-tryhackme-lab-machine-setup.png)
+
+### What was observed
+
+The TryHackMe virtual environment was successfully provisioned and the lab machine was available for use.
+
+The environment was intentionally configured for the Wazuh exercises used in the room.
+
+---
+
+### Evidence 08 — Initial Room Progress
+
+**File:** `evidence/08-tryhackme-room-progress-42-percent.png`
+
+![Initial room progress](evidence/08-tryhackme-room-progress-42-percent.png)
+
+The room was initially at **42% progress**. This screenshot establishes the starting point of the documented practical work.
+
+---
+
+# 3. Endpoint Visibility and Security Assessment
+
+## 3.1 Linux Security Configuration Assessment
+
+### Evidence 01
 
 **File:** `evidence/01-wazuh-linux-sca-46-percent.png`
 
-![Linux CIS benchmark](evidence/01-wazuh-linux-sca-46-percent.png)
+![Linux SCA](evidence/01-wazuh-linux-sca-46-percent.png)
 
-### Observed
+### Observation
 
-The Linux endpoint was opened in Wazuh's **Configuration Assessment** area.
-
-Policy:
+The Linux endpoint was examined using Wazuh **Configuration Assessment** with:
 
 **CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0**
-
-Results shown:
 
 | Metric | Result |
 |---|---:|
@@ -50,30 +90,37 @@ Results shown:
 | Total checks | 279 |
 | Score | **46%** |
 
-The screenshot also shows individual benchmark checks, including checks for kernel modules and unused filesystems.
+### Security Analysis
 
-### Security significance
+SCA compares endpoint configuration against defined security policies and benchmarks.
 
-Security Configuration Assessment compares endpoint configuration against security policies and benchmarks. A low benchmark score indicates that a large number of configuration checks require review or remediation.
+The **46% score** indicates that the captured Linux system had a significant number of configuration checks requiring review or remediation.
+
+From a defensive perspective, SCA can help an analyst:
+
+1. Identify insecure configurations.
+2. Prioritize hardening work.
+3. Verify compliance with a baseline.
+4. Track improvements after remediation.
 
 ---
 
-## Evidence 02 — Windows IT Hygiene / Software Inventory
+## 3.2 Windows Software Inventory / IT Hygiene
+
+### Evidence 02
 
 **File:** `evidence/02-wazuh-windows-it-hygiene-packages.png`
 
 ![Windows software inventory](evidence/02-wazuh-windows-it-hygiene-packages.png)
 
-### Observed
+### Observation
 
-The Windows endpoint was opened under:
+The Windows endpoint was inspected under:
 
 **IT Hygiene → Software → Packages**
 
-The dashboard showed:
+The screenshot shows installed software including:
 
-- **9 unique packages**
-- Package type: `win`
 - Microsoft Visual C++ Redistributables
 - AWS PV Drivers
 - Amazon SSM Agent
@@ -82,23 +129,35 @@ The dashboard showed:
 - Wazuh Agent
 - Notepad++ Team
 
-### Lab answer
+The dashboard showed **9 unique packages**.
+
+### Lab Answer
 
 **Custom text editor installed:** `Notepad++`
 
-### Security significance
+### Security Analysis
 
-Software inventory gives defenders visibility into what is installed on an endpoint. This information can then support vulnerability management and software hygiene.
+Software inventory provides endpoint visibility.
+
+For a SOC/defender, knowing what software is installed is important because it allows the team to:
+
+- identify unauthorized software,
+- identify outdated applications,
+- correlate software with vulnerabilities,
+- support asset management,
+- prioritize remediation.
 
 ---
 
-## Evidence 03 — Windows Agent Details and System Inventory
+## 3.3 Windows Agent Details
+
+### Evidence 03
 
 **File:** `evidence/03-wazuh-windows-agent-overview.png`
 
 ![Windows agent details](evidence/03-wazuh-windows-agent-overview.png)
 
-### Observed
+### Observed values
 
 | Field | Value |
 |---|---|
@@ -106,41 +165,40 @@ Software inventory gives defenders visibility into what is installed on an endpo
 | Status | **Disconnected** |
 | IP address | `10.82.99.206` |
 | Wazuh version | `v4.14.3` |
-| Operating system | Microsoft Windows Server 2019 Datacenter 10.0.17763.1821 |
+| Operating system | Microsoft Windows Server 2019 Datacenter |
 | Host name | `WIN-SERVER` |
 | Cluster node | `node01` |
 | Cores | `2` |
 | Memory | `4 GB` |
 | CPU | **AMD EPYC 7571** |
 
-### Lab answers
+### Lab Answers
 
-**Agent status:** `Disconnected`
-
-**CPU:** `AMD EPYC 7571`
+- **Agent status:** `Disconnected`
+- **CPU:** `AMD EPYC 7571`
 
 ---
 
-## Evidence 04 — Wazuh Overview / Alert Summary
+## 3.4 Wazuh Overview / Alert State
+
+### Evidence 04
 
 **File:** `evidence/04-wazuh-overview-dashboard-disconnected-agents.png`
 
-![Wazuh overview dashboard](evidence/04-wazuh-overview-dashboard-disconnected-agents.png)
+![Wazuh overview](evidence/04-wazuh-overview-dashboard-disconnected-agents.png)
 
-### Observed dashboard state
-
-The supplied screenshot showed:
+### Captured dashboard state
 
 | Category | Count |
 |---|---:|
 | Active agents | 0 |
 | Disconnected agents | 2 |
-| Critical severity | 0 |
-| High severity | 0 |
-| Medium severity | 15 |
-| Low severity | 1 |
+| Critical | 0 |
+| High | 0 |
+| Medium | 15 |
+| Low | 1 |
 
-The dashboard also exposed modules such as:
+Visible Wazuh modules included:
 
 - Configuration Assessment
 - Malware Detection
@@ -153,23 +211,23 @@ The dashboard also exposed modules such as:
 - Docker
 - Amazon Web Services
 
-> Dashboard counts are state-dependent. They describe the captured lab state and should not be interpreted as permanent values.
+> These counts describe the captured lab state and are not permanent Wazuh values.
 
 ---
 
-## Evidence 05 — Windows Server 2019 CIS Benchmark
+## 3.5 Windows CIS Benchmark
+
+### Evidence 05
 
 **File:** `evidence/05-tryhackme-windows-benchmark.png`
 
 ![Windows CIS benchmark](evidence/05-tryhackme-windows-benchmark.png)
 
-### Observed
+### Observation
 
 Policy:
 
 **CIS Microsoft Windows Server 2019 Benchmark v2.0.0**
-
-Results:
 
 | Metric | Result |
 |---|---:|
@@ -179,79 +237,40 @@ Results:
 | Total checks | 347 |
 | Score | **24%** |
 
-### Security significance
+### Security Analysis
 
-This demonstrates configuration auditing against a standardized Windows Server security benchmark. The high number of failed checks indicates that the captured system has substantial hardening opportunities.
+The **24% score** indicates substantial hardening opportunities in the captured Windows Server configuration.
+
+This demonstrates how Wazuh can be used to identify security configuration gaps against a standardized baseline.
 
 ---
 
-## Evidence 06 — Completed TryHackMe Questions
+## 3.6 Completed Initial TryHackMe Questions
+
+### Evidence 06
 
 **File:** `evidence/06-tryhackme-windows-agent-questions.png`
 
-![Completed TryHackMe questions](evidence/06-tryhackme-windows-agent-questions.png)
+![Completed questions](evidence/06-tryhackme-windows-agent-questions.png)
 
-### Answers evidenced in the screenshot
+The screenshot shows the following answers marked **Correct Answer**:
 
-**Question:** What is the status of the agents managed by this Wazuh?
-
-**Answer:** `Disconnected`
-
-**Question:** What is the CPU field value?
-
-**Answer:** `AMD EPYC 7571`
-
-Both answers are visibly marked **Correct Answer** in the supplied screenshot.
+| Question | Answer |
+|---|---|
+| Status of the agents managed by Wazuh | **Disconnected** |
+| CPU field value | **AMD EPYC 7571** |
 
 ---
 
-## Evidence 07 — TryHackMe Virtual Environment Setup
+## 3.7 Wazuh Capability Overview
 
-**File:** `evidence/07-tryhackme-lab-machine-setup.png`
-
-![TryHackMe lab machine](evidence/07-tryhackme-lab-machine-setup.png)
-
-### Observed
-
-The TryHackMe environment reported:
-
-**Your virtual environment has been set up**
-
-The lab machine was shown as **On**, with an option to open the machine in the browser.
-
-The screenshot also explains that the supplied environment is intentionally expected to show agents in a disconnected state.
-
----
-
-## Evidence 08 — TryHackMe Room Progress
-
-**File:** `evidence/08-tryhackme-room-progress-42-percent.png`
-
-![TryHackMe Exploring Wazuh room](evidence/08-tryhackme-room-progress-42-percent.png)
-
-### Observed
-
-- Room: **Exploring Wazuh**
-- Progress: **42%**
-- Task 1: Introduction shown as completed
-- Active machine information available
-- Wazuh environment supplied by TryHackMe
-
-This screenshot establishes the lab context and progress at the time the evidence was collected.
-
----
-
-## Evidence 09 — Wazuh Overview Dashboard
+### Evidence 09
 
 **File:** `evidence/09-wazuh-overview-dashboard.png`
 
 ![Wazuh overview dashboard](evidence/09-wazuh-overview-dashboard.png)
 
-### Observed
-
-This screenshot provides a second overview of the Wazuh security platform and its major capabilities.
-
-Visible areas include:
+The overview demonstrates the breadth of Wazuh functionality.
 
 ### Endpoint Security
 
@@ -259,218 +278,502 @@ Visible areas include:
 - Malware Detection
 - File Integrity Monitoring
 
-### Threat Intelligence
+### Threat Detection / Intelligence
 
 - Threat Hunting
 - Vulnerability Detection
 - MITRE ATT&CK
 
-### Security Operations
+### Security / Compliance
 
 - IT Hygiene
 - PCI DSS
 
-### Cloud Security
+### Cloud / Infrastructure
 
 - Docker
 - Amazon Web Services
 
-This evidence is useful because it demonstrates the breadth of Wazuh beyond simple endpoint alerting.
-
 ---
 
-# 4. Consolidated Lab Answers
+# 4. Task 5 — Vulnerability Detection
 
-| Question | Answer |
-|---|---|
-| What custom text editor is installed on the Windows agent? | **Notepad++** |
-| What is the CIS Benchmark score of the Linux agent? | **46%** |
-| What is the status of the agents managed by Wazuh in the captured state? | **Disconnected** |
-| What is the Windows agent CPU field value? | **AMD EPYC 7571** |
+## 4.1 Task 5 Answers
 
----
-
-# 5. Key Technical Concepts Learned
-
-## 5.1 Wazuh Agents
-
-A Wazuh agent runs on a monitored endpoint and collects security-relevant information such as system events, inventory, configuration, and other telemetry.
-
-The agent sends collected information to the Wazuh management infrastructure for processing and visualization.
-
-## 5.2 Security Configuration Assessment
-
-SCA evaluates endpoint configuration against defined security policies and benchmarks.
-
-In this lab:
-
-- Ubuntu benchmark score: **46%**
-- Windows Server benchmark score: **24%**
-
-The results demonstrate how configuration assessment can identify hardening gaps.
-
-## 5.3 IT Hygiene
-
-IT Hygiene provides visibility into endpoint assets and installed software.
-
-In this lab, software inventory was used to identify **Notepad++** on the Windows endpoint.
-
-## 5.4 Vulnerability Detection
-
-Wazuh can use endpoint software inventory to identify applications and versions that may be affected by known vulnerabilities.
-
-This creates a useful defensive workflow:
-
-`Asset Inventory → Software Identification → Vulnerability Identification → Remediation`
-
-## 5.5 Security Monitoring
-
-The Wazuh dashboard combines multiple security capabilities into a single interface, including:
-
-`Alerts + SCA + Vulnerabilities + File Integrity + Threat Hunting + Compliance + MITRE ATT&CK`
-
-This is relevant to SOC and blue-team workflows because analysts need centralized visibility across endpoints.
-
----
-
-
-# 9. Task 5 — Vulnerability Detection
-
-**Task:** Vulnerability Detection
-
-Task 5 demonstrates how Wazuh identifies vulnerable software installed on monitored endpoints and associates affected packages with CVE identifiers and severity ratings.
-
-## Evidence 10 — Task 5 Questions and Explanation
+### Evidence 10
 
 **File:** `evidence/10-task5-vulnerability-detection-answers.png`
 
-![Task 5 vulnerability detection answers](evidence/10-task5-vulnerability-detection-answers.png)
+![Task 5 answers](evidence/10-task5-vulnerability-detection-answers.png)
 
-The TryHackMe task explains that Wazuh's Vulnerability Detection module periodically scans agents for vulnerable applications. Results can be filtered by timestamp, CVE number, package, or description. The Linux example uses the package filter `package.name = linux-aws`.
+### Completed answers
 
-### Vulnerability Detection workflow
+| Question | Answer |
+|---|---|
+| Latest Notepad++ vulnerability on the Windows agent | **CVE-2026-25926** |
+| Earliest critical vulnerability on the Linux agent | **CVE-2021-3773** |
 
-`Agent Inventory → Installed Package → Vulnerability Detection → CVE → Severity → Remediation`
+Both answers are shown as **Correct Answer**.
 
-### Task 5 answers
+---
 
-| Question | Answer | Evidence |
-|---|---|---|
-| Latest Notepad++ vulnerability on the Windows agent | **CVE-2026-25926** | Evidence 12 |
-| Earliest critical vulnerability on the Linux agent | **CVE-2021-3773** | Evidence 11 |
+## 4.2 Linux Critical Vulnerabilities
 
-Both answers are visibly marked **Correct Answer** in the TryHackMe evidence.
-
-## Evidence 11 — Linux Critical Vulnerabilities
+### Evidence 11
 
 **File:** `evidence/11-linux-critical-vulnerabilities.png`
 
 ![Linux critical vulnerabilities](evidence/11-linux-critical-vulnerabilities.png)
 
-The Linux agent inventory was filtered for critical vulnerabilities.
+The Wazuh vulnerability inventory was filtered for the Linux agent and critical vulnerabilities.
 
-Observed:
+The captured results include:
 
-- Agent: `linux-server`
-- Agent ID: `003`
-- Package: `linux-aws`
-- Package version: `6.17.0-1007.7~24.04.1`
-- **3 hits**
-- All displayed vulnerabilities are **Critical**
+- `CVE-2024-56180`
+- `CVE-2025-27558`
+- `CVE-2021-3773`
 
-Visible CVEs:
+The affected package shown is:
 
-| CVE | Severity | Package |
-|---|---|---|
-| CVE-2024-56180 | Critical | linux-aws |
-| CVE-2025-27558 | Critical | linux-aws |
-| **CVE-2021-3773** | **Critical** | linux-aws |
+`linux-aws`
 
-### Finding
+### Security Analysis
 
-The earliest critical CVE visible in the filtered results is **CVE-2021-3773**.
+This demonstrates how Wazuh can associate installed packages with known vulnerabilities and expose:
 
-## Evidence 12 — Windows Notepad++ Vulnerabilities
+- package name,
+- package version,
+- vulnerability description,
+- severity,
+- CVE identifier.
+
+This is useful for vulnerability triage and remediation prioritization.
+
+---
+
+## 4.3 Windows Notepad++ Vulnerabilities
+
+### Evidence 12
 
 **File:** `evidence/12-windows-notepad-vulnerabilities.png`
 
 ![Windows Notepad++ vulnerabilities](evidence/12-windows-notepad-vulnerabilities.png)
 
-The Windows agent was filtered using:
+The Windows agent was filtered for:
 
-- Agent ID: `002`
-- Package: `Notepad++ (64-bit x64)`
-- Severity: **High**
-- Evaluation state: Evaluated
+`package.name: Notepad++ (64-bit x64)`
 
-Observed:
+The captured results included:
 
-- **4 hits**
-- Package version: `8.4`
-- All four displayed vulnerabilities are **High**
+- `CVE-2025-15556`
+- `CVE-2023-40031`
+- `CVE-2022-32168`
+- `CVE-2026-25926`
 
-Visible CVEs:
+The installed package version shown was:
 
-| CVE | Severity | Package version |
-|---|---|---|
-| CVE-2025-15556 | High | 8.4 |
-| CVE-2023-40031 | High | 8.4 |
-| CVE-2022-32168 | High | 8.4 |
-| **CVE-2026-25926** | **High** | 8.4 |
+`8.4`
 
-### Finding
+### Security Analysis
 
-The latest Notepad++ vulnerability shown in the Wazuh results is **CVE-2026-25926**.
+The practical workflow demonstrated here is:
 
-This demonstrates why software inventory is important for vulnerability management: Wazuh can associate an installed package/version with known vulnerabilities and severity.
+```text
+Software Inventory
+      ↓
+Installed Package + Version
+      ↓
+Vulnerability Detection
+      ↓
+CVE Identification
+      ↓
+Severity / Risk Review
+      ↓
+Remediation
+```
 
-## Evidence 13 — Task 5 Completed / Room Progress
-
-**File:** `evidence/13-task5-completed-and-room-progress-57-percent.png`
-
-![Task 5 completed](evidence/13-task5-completed-and-room-progress-57-percent.png)
-
-The screenshot shows:
-
-- **Task 5 — Vulnerability Detection** marked complete
-- `CVE-2026-25926` accepted as the latest Notepad++ vulnerability
-- `CVE-2021-3773` accepted as the earliest critical Linux vulnerability
-- Room progress increased to **57%**
-- Tasks 6–9 remain visible: Logging and Reporting, Custom Log Collection, Unique Wazuh Features, and Conclusion
-
-## Task 5 — Consolidated Findings
-
-| Endpoint | Package | Version | Vulnerabilities observed | Key result |
-|---|---|---|---:|---|
-| Windows `WIN-SERVER` / Agent `002` | Notepad++ (64-bit x64) | 8.4 | 4 High | Latest: **CVE-2026-25926** |
-| Linux `linux-server` / Agent `003` | linux-aws | 6.17.0-1007.7~24.04.1 | 3 Critical | Earliest: **CVE-2021-3773** |
-
-### Practical takeaway
-
-Task 5 demonstrates an important SOC workflow: knowing which software is installed is not enough. Analysts also need to determine whether installed versions are associated with known vulnerabilities, identify the relevant CVEs, understand severity, and prioritize remediation.
-
-# 10. Skills Demonstrated
-
-This lab provided practical exposure to:
-
-- Wazuh dashboard navigation
-- Wazuh agent management
-- Endpoint system inventory
-- Software inventory
-- CIS benchmark interpretation
-- Security Configuration Assessment
-- Vulnerability Detection concepts
-- Security alert severity
-- IT Hygiene
-- Compliance/security modules
-- TryHackMe virtual lab environments
-- Evidence collection and technical documentation
+This is directly relevant to vulnerability management in a SOC or security operations environment.
 
 ---
 
-# 11. Evidence Directory
+## 4.4 Task 5 Completion
 
-All supplied screenshots are preserved in the `evidence/` directory.
+### Evidence 13
+
+**File:** `evidence/13-task5-completed-and-room-progress-57-percent.png`
+
+![Task 5 completion](evidence/13-task5-completed-and-room-progress-57-percent.png)
+
+Task 5 was completed successfully and the room showed **57% progress** at this stage.
+
+---
+
+# 5. Task 6 — Logging and Reporting
+
+## 5.1 Wazuh Discover
+
+### Evidence 14
+
+**File:** `evidence/14-task6-logging-and-reporting.png`
+
+![Task 6 logging](evidence/14-task6-logging-and-reporting.png)
+
+Task 6 introduced Wazuh **Discover** for searching and investigating collected events.
+
+The task demonstrated an SSH-related search using:
+
+```text
+decoder.name: sshd
+```
+
+with the time range:
+
+```text
+Last 5 years
+```
+
+### What this demonstrates
+
+- Searching raw security events
+- Filtering events using fields
+- Investigating authentication activity
+- Expanding individual events
+- Preparing event data for visualization
+- Building dashboards from collected telemetry
+
+---
+
+## 5.2 Task 6 Investigation Results
+
+### Evidence 15
+
+**File:** `evidence/15-task6-answers.png`
+
+![Task 6 answers](evidence/15-task6-answers.png)
+
+### Completed answers
+
+| Question | Answer |
+|---|---|
+| Threat name of detected malware | **Trojan:Win32/CobaltStrike.PU!MTB** |
+| Total events on the Demo Dashboard | **5495** |
+
+Both answers are shown as **Correct Answer**.
+
+### SOC Analysis
+
+This task demonstrates a basic investigation workflow:
+
+```text
+Event Search
+    ↓
+Filtering
+    ↓
+Event Analysis
+    ↓
+Visualization
+    ↓
+Dashboard Reporting
+```
+
+---
+
+# 6. Task 7 — Custom Log Collection
+
+## 6.1 Agent Configuration
+
+### Evidence 16
+
+**File:** `evidence/16-task7-custom-log-collection.png`
+
+![Task 7 custom log collection](evidence/16-task7-custom-log-collection.png)
+
+Task 7 demonstrates configuring Wazuh to collect additional log sources.
+
+The task shows an example configuration for Windows Sysmon:
+
+```xml
+<localfile os="Windows">
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+</localfile>
+```
+
+### Security Analysis
+
+Custom log collection allows a SOC team to collect telemetry that is important to its environment.
+
+Examples demonstrated by the lab include:
+
+- Linux authentication logs
+- Windows Defender events
+- Windows Sysmon events
+- Application logs
+
+This improves visibility and gives detection rules more security telemetry to work with.
+
+---
+
+## 6.2 Alert Notifications
+
+### Evidence 17
+
+**File:** `evidence/17-task7-alert-notifications-answers.png`
+
+![Task 7 alert notifications](evidence/17-task7-alert-notifications-answers.png)
+
+The task demonstrates notification channels including:
+
+- Slack
+- Chime
+- Microsoft Teams
+- Custom webhook
+- Email
+- Amazon SNS
+
+The example alert condition shown is:
+
+```text
+rule.level >= 12
+```
+
+### Task 7 Answers
+
+| Question | Answer |
+|---|---|
+| Wazuh element that extracts fields from raw logs | **Decoder** |
+| More critical: rule level 10 or 15 | **15** |
+
+Both answers are shown as **Correct Answer**.
+
+### SOC workflow
+
+```text
+Raw Log
+   ↓
+Decoder
+   ↓
+Rule Matching
+   ↓
+Alert
+   ↓
+Notification
+```
+
+---
+
+# 7. Task 8 — Unique Wazuh Features
+
+## 7.1 Core and Advanced Features
+
+### Evidence 18
+
+**File:** `evidence/18-task8-unique-wazuh-features.png`
+
+![Task 8 Wazuh features](evidence/18-task8-unique-wazuh-features.png)
+
+The task reviewed Wazuh capabilities including:
+
+### IT / GRC
+
+- Vulnerability Detection
+- Configuration Assessment
+- IT Hygiene
+
+### SIEM
+
+- Decoders and Rules
+- Discover and Dashboards
+
+### Active Response
+
+Wazuh Active Response can send response commands to an agent when configured events trigger the response mechanism.
+
+Examples shown in the lab include:
+
+- Running a script
+- Deleting a file
+- Blocking a network connection
+
+### YARA
+
+The task also demonstrates a YARA-related workflow in which YARA events can be processed by Wazuh and generate alerts.
+
+---
+
+## 7.2 Additional Wazuh Features
+
+### Evidence 19
+
+**File:** `evidence/19-task8-additional-features.png`
+
+![Additional Wazuh features](evidence/19-task8-additional-features.png)
+
+| Feature | Purpose demonstrated in the lab |
+|---|---|
+| Cloud Security | Log collection/integration for AWS, Azure, M365 and GitHub |
+| Compliance Mappings | Mapping events to frameworks such as MITRE ATT&CK and PCI DSS |
+| Osquery Integration | Running queries on agents for custom IT/SOC checks |
+| Agentless Monitoring | Monitoring selected systems through methods such as SSH without a standard agent |
+
+### Security Analysis
+
+These features show that Wazuh can be used for more than basic endpoint alerting. It can combine endpoint visibility, vulnerability information, configuration assessment, log monitoring, compliance context and response capabilities.
+
+---
+
+# 8. Task 9 — Conclusion and 100% Completion
+
+## 8.1 Final Room Completion
+
+### Evidence 20
+
+**File:** `evidence/20-task9-conclusion-room-completed.png`
+
+![Room completed](evidence/20-task9-conclusion-room-completed.png)
+
+The final screenshot shows:
+
+**Room completed: 100%**
+
+Task 9 is marked completed.
+
+The conclusion also demonstrates Wazuh's Sample Data functionality, including datasets for:
+
+- Security information
+- Malware detection
+- Threat detection and response
+- System inventory
+- Vulnerability detection
+
+---
+
+# 9. Final Lab Results
+
+The complete room was successfully completed at **100%**.
+
+## Key findings
+
+| Area | Finding |
+|---|---|
+| Linux CIS score | **46%** |
+| Windows Server 2019 CIS score | **24%** |
+| Windows custom text editor | **Notepad++** |
+| Notepad++ installed version | **8.4** |
+| Latest Notepad++ CVE found in lab | **CVE-2026-25926** |
+| Earliest critical Linux CVE found in lab | **CVE-2021-3773** |
+| Detected malware | **Trojan:Win32/CobaltStrike.PU!MTB** |
+| Demo Dashboard events | **5495** |
+| Raw-log parsing component | **Decoder** |
+| More critical rule level | **15** |
+| Final room status | **100% completed** |
+
+---
+
+# 10. SOC Analyst Perspective
+
+The room demonstrates a practical defensive workflow rather than only learning Wazuh's interface.
+
+## 10.1 Asset Visibility
+
+Identify:
+
+- agents,
+- operating systems,
+- hardware,
+- installed software.
+
+## 10.2 Security Posture
+
+Use SCA to identify configuration weaknesses against a benchmark.
+
+## 10.3 Vulnerability Management
+
+Use software inventory and CVE information to identify potentially vulnerable software.
+
+## 10.4 Log Collection
+
+Collect authentication, security, application and custom telemetry.
+
+## 10.5 Detection
+
+Use decoders and rules to turn raw logs into security alerts.
+
+## 10.6 Investigation
+
+Use Discover, queries, filters and time ranges to investigate events.
+
+## 10.7 Reporting
+
+Use visualizations and dashboards to summarize security activity.
+
+## 10.8 Response
+
+Use alert notifications and Active Response to support defensive action.
+
+### Overall SOC workflow
+
+```text
+Endpoint
+   ↓
+Wazuh Agent
+   ↓
+Inventory + Logs
+   ↓
+Decoders
+   ↓
+Rules
+   ↓
+Alerts
+   ↓
+Investigation
+   ↓
+Dashboard / Reporting
+   ↓
+Notification
+   ↓
+Response / Remediation
+```
+
+---
+
+# 11. Skills Demonstrated
+
+Through this room, the following practical skills were demonstrated:
+
+- Wazuh dashboard navigation
+- Wazuh agent management
+- Endpoint inventory
+- Software inventory
+- IT Hygiene
+- CIS Security Configuration Assessment
+- Configuration hardening analysis
+- Vulnerability Detection
+- CVE identification
+- Vulnerability severity review
+- Log collection
+- SSH event investigation
+- Windows Defender event analysis
+- Wazuh Discover
+- Visualization and dashboards
+- Custom log collection
+- Wazuh decoders
+- Wazuh rules
+- Alert notifications
+- Active Response concepts
+- YARA integration concepts
+- Cloud security integrations
+- Compliance mappings
+- Osquery
+- Agentless monitoring
+- Security evidence collection
+- Technical cybersecurity documentation
+
+---
+
+# 12. Evidence Directory
+
+All supplied screenshots are retained under `evidence/`.
 
 ```text
 evidence/
@@ -487,25 +790,57 @@ evidence/
 ├── 11-linux-critical-vulnerabilities.png
 ├── 12-windows-notepad-vulnerabilities.png
 ├── 13-task5-completed-and-room-progress-57-percent.png
+├── 14-task6-logging-and-reporting.png
+├── 15-task6-answers.png
+├── 16-task7-custom-log-collection.png
+├── 17-task7-alert-notifications-answers.png
+├── 18-task8-unique-wazuh-features.png
+├── 19-task8-additional-features.png
+├── 20-task9-conclusion-room-completed.png
 └── README.md
 ```
 
-Every screenshot is linked directly from this README so the repository can be reviewed without having to guess which screenshot supports which finding.
+Each numbered screenshot is referenced directly in the relevant section above.
 
 ---
 
-# 12. References
+# 13. What This Lab Added to My Cybersecurity Learning
+
+This lab connected several SOC concepts into one practical platform:
+
+```text
+Asset Management
+      +
+Configuration Assessment
+      +
+Vulnerability Management
+      +
+Log Management
+      +
+Detection Engineering
+      +
+Alerting
+      +
+Investigation
+      +
+Response
+```
+
+The most important takeaway is that a SOC analyst needs to connect these areas rather than treat them as separate tools or isolated tasks.
+
+---
+
+# 14. References
 
 - TryHackMe — Exploring Wazuh: https://tryhackme.com/room/exploringwazuh
 - Wazuh Documentation: https://documentation.wazuh.com/current/
 - Wazuh User Manual: https://documentation.wazuh.com/current/user-manual/
-- Wazuh official documentation repository: https://github.com/wazuh/wazuh-documentation
+- Wazuh Documentation Repository: https://github.com/wazuh/wazuh-documentation
 
 ---
 
-# 13. Disclaimer
+# 15. Disclaimer
 
-This documentation is for cybersecurity learning and portfolio purposes.
+This repository is for cybersecurity learning and portfolio documentation.
 
-The screenshots and observations were collected from an authorized TryHackMe training environment. No unauthorized systems were targeted.
-
+All practical work documented here was performed in the authorized TryHackMe training environment. No unauthorized systems were targeted.
